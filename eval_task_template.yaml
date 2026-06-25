@@ -1,0 +1,50 @@
+task:
+  id: "replace-with-task-id"
+  type: "coding_agent | conversational_agent | research_agent | computer_use_agent"
+  description: "Describe the user-facing task clearly."
+
+  input:
+    user_request: "The prompt or task given to the agent."
+    context: {}
+
+  success_criteria:
+    - "Criterion 1: must be explicit and checkable."
+    - "Criterion 2: avoid hidden assumptions."
+
+  reference_solution:
+    available: true
+    notes: "Briefly describe a known solution that should pass all graders."
+
+  environment:
+    reset_before_each_trial: true
+    sandbox: "Describe database, filesystem, browser, OS, or API sandbox."
+    tools:
+      - "tool_name_1"
+      - "tool_name_2"
+
+  graders:
+    - type: "state_check"
+      expect: {}
+    - type: "deterministic_tests"
+      commands: []
+    - type: "static_analysis"
+      commands: []
+    - type: "tool_calls"
+      required: []
+    - type: "llm_rubric"
+      rubric_file: "rubrics/example.md"
+    - type: "human_review"
+      sampling_rate: 0.05
+
+  scoring:
+    mode: "binary | weighted | hybrid"
+    pass_threshold: 0.8
+
+  tracked_metrics:
+    - "pass_rate"
+    - "n_turns"
+    - "n_tool_calls"
+    - "n_total_tokens"
+    - "latency_ms"
+    - "cost_usd"
+
